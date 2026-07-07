@@ -2,33 +2,20 @@ const c = document.getElementById("c");
 const ctx = c.getContext("2d");
 let w, h, hw, hh;
 
-function getViewportHeight() {
-  return window.visualViewport ? window.visualViewport.height : window.innerHeight;
-}
-
-function getViewportWidth() {
-  return window.visualViewport ? window.visualViewport.width : window.innerWidth;
-}
-
 function resizeCanvas() {
-  w = c.width = getViewportWidth();
-  h = c.height = getViewportHeight();
+  w = c.width = window.innerWidth;
+  h = c.height = window.innerHeight;
   hw = w / 2;
   hh = h / 2;
-  opts.cx = w / 2;
-  opts.cy = h / 2;
-  ctx.font = opts.charSize + "px Verdana";
 }
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
-window.visualViewport && window.visualViewport.addEventListener("resize", resizeCanvas);
 
-const isMobile = window.innerWidth <= 600;
 const opts = {
     strings: ["KIW AYANG", "AKU", "CANTIK BANGET"],
-    charSize: isMobile ? 60 : 120,
-    charSpacing: isMobile ? 70 : 120,
-    lineHeight: isMobile ? 90 : 150,
+    charSize: 90,
+    charSpacing: 80,
+    lineHeight: 150,
 
     cx: w / 2,
     cy: h / 2,
@@ -420,9 +407,9 @@ function random(num) {
 }
 
 function getRandomStyles() {
-  var hue = random(30) + 320;
+  var hue = random(40) + 320;
   var left = random(90);
-  var size = Math.floor(Math.random() * 40) + 30;
+  var size = Math.floor(Math.random() * 45) + 35;
   var dur = Math.floor(Math.random() * 8) + 7;
   return `
 position: absolute;
