@@ -5,6 +5,7 @@ body,
 .container {
     height: 100%;
     width: 100%;
+    min-height: 100%;
     font-family: "Kaushan Script", "Sail", cursive;
 }
 
@@ -13,16 +14,17 @@ html {
 }
 
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: transparent;
+    position: relative;
     margin: 0;
+    padding: 0;
+    min-height: 100%;
+    width: 100%;
     overflow: hidden;
+    background: transparent;
 }
 
 canvas#c {
+    display: block;
     position: absolute;
     top: 0;
     left: 0;
@@ -32,7 +34,10 @@ canvas#c {
 
 #heart-container {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     box-sizing: border-box;
     overflow: hidden;
     pointer-events: none;

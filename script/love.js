@@ -2,14 +2,26 @@ const c = document.getElementById("c");
 const ctx = c.getContext("2d");
 let w, h, hw, hh;
 
+function getViewportHeight() {
+  return window.visualViewport ? window.visualViewport.height : window.innerHeight;
+}
+
+function getViewportWidth() {
+  return window.visualViewport ? window.visualViewport.width : window.innerWidth;
+}
+
 function resizeCanvas() {
-  w = c.width = window.innerWidth;
-  h = c.height = window.innerHeight;
+  w = c.width = getViewportWidth();
+  h = c.height = getViewportHeight();
   hw = w / 2;
   hh = h / 2;
+  opts.cx = w / 2;
+  opts.cy = h / 2;
+  ctx.font = opts.charSize + "px Verdana";
 }
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
+window.visualViewport && window.visualViewport.addEventListener("resize", resizeCanvas);
 
 const isMobile = window.innerWidth <= 600;
 const opts = {
