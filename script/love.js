@@ -1,13 +1,22 @@
-var w = (c.width = window.innerWidth),
-  h = (c.height = window.innerHeight),
-  ctx = c.getContext("2d"),
-  hw = w / 2, 
-  hh = h / 2,
-  opts = {
+const c = document.getElementById("c");
+const ctx = c.getContext("2d");
+let w, h, hw, hh;
+
+function resizeCanvas() {
+  w = c.width = window.innerWidth;
+  h = c.height = window.innerHeight;
+  hw = w / 2;
+  hh = h / 2;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+const isMobile = window.innerWidth <= 600;
+const opts = {
     strings: ["KIW AYANG", "AKU", "CANTIK BANGET"],
-    charSize: 120,
-    charSpacing: 120,
-    lineHeight: 150,
+    charSize: isMobile ? 60 : 120,
+    charSpacing: isMobile ? 70 : 120,
+    lineHeight: isMobile ? 90 : 150,
 
     cx: w / 2,
     cy: h / 2,
@@ -399,17 +408,19 @@ function random(num) {
 }
 
 function getRandomStyles() {
-  var r = random(155) + 100;
-  var g = random(100);
-  var b = random(155) + 100;
-  var mt = random(200);
-  var ml = random(50);
-  var dur = random(8) + 6;
+  var hue = random(30) + 320;
+  var left = random(90);
+  var size = Math.floor(Math.random() * 40) + 30;
+  var dur = Math.floor(Math.random() * 8) + 7;
   return `
-background-color: rgba(${r},${g},${b},0.9);
-box-shadow: 0 0 20px rgba(${r},${g},${b},0.5);
-margin: ${mt}px 0 0 ${ml}px;
-animation: float ${dur}s ease-in infinite;
+position: absolute;
+top: 100%;
+left: ${left}%;
+width: ${size}px;
+height: ${size}px;
+background-color: hsl(${hue}, 85%, 70%);
+box-shadow: 0 0 18px hsla(${hue}, 85%, 70%, 0.55);
+animation: float ${dur}s linear infinite;
 `;
 }
 
